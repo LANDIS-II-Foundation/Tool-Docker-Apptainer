@@ -18,6 +18,10 @@ ENV CPLUS_INCLUDE_PATH=/usr/include/gdal
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LC_ALL=C.UTF-8
 
+## apt retries a download that fails with a transient HTTP error (e.g. 503 from the dotnet PPA)
+## 10 times instead of its default 3, waiting 1, 2, 4, ... up to 30 s between attempts.
+RUN echo 'Acquire::Retries "10";' > /etc/apt/apt.conf.d/80-retries
+
 ## update and install build-time system dependencies:
 ## - `dotnet-sdk-8.0` compiles the core model and extensions;
 ## - `gdal-bin`/`libgdal-dev` provide GDAL headers some extensions compile against;
@@ -226,6 +230,10 @@ LABEL org.opencontainers.image.authors="clem.hardy@pm.me; achubaty@for-cast.ca;"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LC_ALL=C.UTF-8
+
+## apt retries a download that fails with a transient HTTP error (e.g. 503 from the dotnet PPA)
+## 10 times instead of its default 3, waiting 1, 2, 4, ... up to 30 s between attempts.
+RUN echo 'Acquire::Retries "10";' > /etc/apt/apt.conf.d/80-retries
 
 ## update and install runtime-only system dependencies:
 ## - `dotnet-runtime-8.0` runs the compiled Landis.Console.dll (the SDK is not needed at runtime);
