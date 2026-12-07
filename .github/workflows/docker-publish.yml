@@ -1,8 +1,8 @@
 name: Build and push Docker images
 
-## Run every time a change is pushed to the identified branch,
-## or when a pull request is made to the branch;
-## Also (re-)run on schedule.
+## Run every time a change is pushed to the identified branch, on schedule, and by hand
+## (Actions > Build and push Docker images > Run workflow), e.g. when a push run failed to start:
+## GitHub cannot re-run a run that ended in "startup failure".
 on:
   schedule:
     ## build/rebuild on 1st/15th day of month at 09:40
@@ -11,6 +11,7 @@ on:
     - cron: '40 9 1,15 * *'
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
 ## One run at a time per branch, so back-to-back merges don't race to push the same tags.
 ## A newer push waits for the run in progress, which is never cancelled, and then
@@ -25,6 +26,9 @@ env:
 
 jobs:
   build-and-push-image:
+    ## The legs push the `latest` and `ubuntu-*` tags, so a manual run from any other
+    ## branch would overwrite main's images.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
