@@ -72,7 +72,10 @@
 
 - repo: Extension-Biomass-Hurricane
   org: LANDIS-II-Foundation
-  commit: 1c970f5547460a9689fc5220342c3f5155134686
+  ## 3.2.0 (master, no release yet; still registers as 3.1) changes its inputs, so
+  ## the UCLv2 test scenarios read their own `Hurricane_v3.2.txt` and wind table
+  ## (see the Biomass Hurricane note in Docker-LANDIS-II-v8-UCL2-release/README.md).
+  commit: a08bc83763edd1cb966663b275f6159a95f4f5b4
 
 - repo: Extension-Dynamic-Biomass-Fuels
   org: LANDIS-II-Foundation

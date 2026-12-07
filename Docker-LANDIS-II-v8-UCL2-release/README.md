@@ -59,7 +59,7 @@ See [`extensions-v8-UCL2-release.yaml`](../extensions-v8-UCL2-release.yaml),
 | Base Fire |
 | Base Wind |
 | Biomass Harvest |
-| Biomass Hurricane |
+| Biomass Hurricane [^hurricane] |
 | Climate BDA |
 | Dynamic Biomass Fuels |
 | Dynamic Fire System |
@@ -79,6 +79,17 @@ See [`extensions-v8-UCL2-release.yaml`](../extensions-v8-UCL2-release.yaml),
     issue: it reproduces on the UCLv1 pin used by `landis-ii-v8-release`, and is still
     present on upstream master as of v4.3. Fixing it upstream is a one-liner — allocate
     the site variable (`NewSiteVar<double>()`) before populating it from the litter pool.
+
+[^hurricane]: **Hurricane 3.2.0 (upstream master, not yet released) changes its inputs.**
+    It still registers as version 3.1, and 3.1 input files stop at load. Rename
+    `MeanStormIntersectionX/Y` to `MeanLandfallIntersectionX/Y` and `LandfallSigma` to
+    `LandfallSigmaKm`, now in km (3.1 applied the value as metres), and delete
+    `InputUnitsEnglish`. In `WindReductionTableCSV`, each site's age richness (the number of
+    distinct cohort ages) selects the row with the smallest `RangeMaximum` at or above it
+    (above every row, the largest), and `FractionWindReduction` is the fraction of wind
+    speed removed: 0 leaves wind unchanged, 1 removes it all. A 3.1 table of 1s, which
+    changed nothing, now removes all wind and must become 0s. Example:
+    `tests/TestPnET_AllExtension/inputs/disturbances/biomassHuricane/Hurricane_v3.2.txt`.
 
 **Output**
 
