@@ -10,6 +10,13 @@ This is a simple test scenario adapted from the PNET scenario created by Clement
 `scenario_UCLv2.txt` runs the subset of extensions the UCLv2 image ships; each entry it
 leaves commented out says why, so keep those comments up to date as extensions get their
 UCL v2 updates. The inputs are shared, so a change to the inputs affects both runs.
+Hurricane is the one exception: the UCLv2 image builds Hurricane 3.2, whose inputs differ
+(see the Biomass Hurricane note in
+[that image's README](../../Docker-LANDIS-II-v8-UCL2-release/README.md)), so
+`scenario_UCLv2.txt` reads `inputs/disturbances/biomassHuricane/Hurricane_v3.2.txt` while
+`scenario.txt` keeps `Hurricane_v3.txt`. 3.2 reads `FractionWindReduction` as the fraction
+of wind removed, so `WindReductions_v3.2.csv` holds 0s where the 3.1 table holds 1s; both
+leave wind unchanged, and pointing 3.2 at the 3.1 table would remove all wind.
 
 Note that neither scenario runs Output-PnET: it reads PnET site variables and therefore
 cannot run under NECN Succession at all (it NREs in `Output.PnET.ISiteVar.GetIsiteVar`).

@@ -211,8 +211,8 @@ RUN scripts/install_extensions_v8.sh extensions-v8-UCL2-release.yaml $LANDIS_DIR
 COPY ./tests $TESTS_DIR
 
 ## The `scenario_UCLv2.txt` files live beside the `scenario.txt` the v8 image uses and
-## share the same inputs; they only comment out the extensions this image doesn't ship
-## (see each test's README).
+## share its inputs, except Hurricane's; otherwise they only comment out the extensions
+## this image doesn't ship (see each test's README).
 WORKDIR $TESTS_DIR/TestNECN_AllExtension
 
 RUN dotnet $LANDIS_CONSOLE scenario_UCLv2.txt

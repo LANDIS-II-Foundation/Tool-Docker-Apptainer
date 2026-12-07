@@ -54,7 +54,7 @@ CellLength  30 << meters, so cell area = 900 m2
     "Linear Wind"      ./inputs/disturbances/linearWind/LinearWind_Input.txt
 
 >> Hurricane
-    "Hurricane"      ./inputs/disturbances/biomassHuricane/Hurricane_v3.txt
+    "Hurricane"      ./inputs/disturbances/biomassHuricane/Hurricane_v3.2.txt
 
 >> Climate BDA (Formerly Base BDA)
   "Climate BDA"     ./inputs/disturbances/climateBDA/Climate-BDA_SetUp.txt
